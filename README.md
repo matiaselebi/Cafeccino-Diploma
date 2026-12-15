@@ -43,7 +43,7 @@ Registra las ventas en el local con su factura y administra las compras de insum
   - **BLL:** reglas de negocio.
   - **DAL:** acceso a datos.
   - **BE:** entidades.
-  - **SERVICIOS:** encriptación, sesión (Singleton), idiomas (Observer), dígitos verificadores y serialización.
+  - **SERVICIOS:** encriptación, sesión (Singleton), permisos (Composite), idiomas (Observer), dígitos verificadores y serialización.
 - Facturas, órdenes de compra y reportes en PDF con la impresora "Microsoft Print to PDF" de Windows. No se usan librerías externas.
 
 ## Requisitos
@@ -78,6 +78,6 @@ CAFECCINO.sln
 ├── BLL/         Lógica de negocio
 ├── DAL/         Acceso a datos (incluye el script de actualización a la 2.0)
 ├── BE/          Entidades
-├── SERVICIOS/   Servicios técnicos (Singleton, Observer, encriptación, dígitos verificadores, serialización)
+├── SERVICIOS/   Servicios técnicos (Singleton, Composite de permisos, Observer, encriptación, dígitos verificadores, serialización)
 └── Cafeccino.sql   Script de la base de datos
 ```
