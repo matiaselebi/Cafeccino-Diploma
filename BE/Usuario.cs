@@ -20,26 +20,8 @@ namespace BE
         public int DVH { get; set; }
         public int IntentosFallidos { get; set; }
         public bool Bloqueado { get; set; }
-
-       
-        public Perfil Perfil { get; set; }
-
-        public Usuario(int dni, string nombre, string apellido, string mail, long numtelefono, string username, string password, string rol, int dVH)
-        {
-            DNI = dni;
-            Nombre = nombre;
-            Apellido = apellido;
-            Mail = mail;
-            NumTelefono = numtelefono;
-            NombreUsuario = username;
-            Contraseña = password;
-            Rol = rol;
-            DVH = dVH;
-
-        }
-
-        public Usuario()
-        {
-        }
+        // Perfil asignado (el arbol de permisos del usuario conectado lo arma SERVICIOS)
+        public int IdPerfil { get; set; }
+        public string NombrePerfil { get; set; }
     }
 }

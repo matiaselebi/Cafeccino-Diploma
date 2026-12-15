@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using BE;
+using SERVICIOS;
 
 namespace DAL
 {
@@ -31,17 +32,18 @@ namespace DAL
                 using (SqlDataReader datareader = command.ExecuteReader())
                 {
                     if (!datareader.Read()) return null;
-                    Usuario usuario = new Usuario(
-                        Convert.ToInt32(datareader["DNI"]),
-                        datareader["Nombre"].ToString(),
-                        datareader["Apellido"].ToString(),
-                        datareader["Email"].ToString(),
-                        Convert.ToInt64(datareader["NumTelefono"]),
-                        datareader["Username"].ToString(),
-                        datareader["Contraseña"].ToString(),
-                        datareader["Rol"].ToString(),
-                        datareader["DVH"] == DBNull.Value ? 0 : Convert.ToInt32(datareader["DVH"])
-                    );
+                    Usuario usuario = new Usuario
+                    {
+                        DNI = Convert.ToInt32(datareader["DNI"]),
+                        Nombre = datareader["Nombre"].ToString(),
+                        Apellido = datareader["Apellido"].ToString(),
+                        Mail = datareader["Email"].ToString(),
+                        NumTelefono = Convert.ToInt64(datareader["NumTelefono"]),
+                        NombreUsuario = datareader["Username"].ToString(),
+                        Contraseña = datareader["Contraseña"].ToString(),
+                        Rol = datareader["Rol"].ToString(),
+                        DVH = datareader["DVH"] == DBNull.Value ? 0 : Convert.ToInt32(datareader["DVH"])
+                    };
                     usuario.IntentosFallidos = Convert.ToInt32(datareader["IntentosFallidos"]);
                     usuario.Bloqueado = Convert.ToBoolean(datareader["Bloqueado"]);
                     return usuario;
@@ -59,17 +61,18 @@ namespace DAL
                 using (SqlDataReader datareader = command.ExecuteReader())
                 {
                     if (!datareader.Read()) return null;
-                    Usuario usuario = new Usuario(
-                        Convert.ToInt32(datareader["DNI"]),
-                        datareader["Nombre"].ToString(),
-                        datareader["Apellido"].ToString(),
-                        datareader["Email"].ToString(),
-                        Convert.ToInt64(datareader["NumTelefono"]),
-                        datareader["Username"].ToString(),
-                        datareader["Contraseña"].ToString(),
-                        datareader["Rol"].ToString(),
-                        datareader["DVH"] == DBNull.Value ? 0 : Convert.ToInt32(datareader["DVH"])
-                    );
+                    Usuario usuario = new Usuario
+                    {
+                        DNI = Convert.ToInt32(datareader["DNI"]),
+                        Nombre = datareader["Nombre"].ToString(),
+                        Apellido = datareader["Apellido"].ToString(),
+                        Mail = datareader["Email"].ToString(),
+                        NumTelefono = Convert.ToInt64(datareader["NumTelefono"]),
+                        NombreUsuario = datareader["Username"].ToString(),
+                        Contraseña = datareader["Contraseña"].ToString(),
+                        Rol = datareader["Rol"].ToString(),
+                        DVH = datareader["DVH"] == DBNull.Value ? 0 : Convert.ToInt32(datareader["DVH"])
+                    };
                     usuario.IntentosFallidos = Convert.ToInt32(datareader["IntentosFallidos"]);
                     usuario.Bloqueado = Convert.ToBoolean(datareader["Bloqueado"]);
                     return usuario;
@@ -176,11 +179,8 @@ namespace DAL
                             usuarioValido.Rol = datareader["Rol"].ToString();
 
 
-                            usuarioValido.Perfil = new Familia()
-                            {
-                                Id = Convert.ToInt32(datareader["CodPermiso"]),
-                                Nombre = datareader["NombrePerfil"].ToString()
-                            };
+                            usuarioValido.IdPerfil = Convert.ToInt32(datareader["CodPermiso"]);
+                            usuarioValido.NombrePerfil = datareader["NombrePerfil"].ToString();
 
                             return usuarioValido;
                         }
@@ -221,17 +221,18 @@ namespace DAL
 
             foreach (DataRow row in dt.Rows)
             {
-                lista.Add(new Usuario(
-                    Convert.ToInt32(row["DNI"]),
-                    row["Nombre"].ToString(),
-                    row["Apellido"].ToString(),
-                    row["Email"].ToString(),
-                    Convert.ToInt64(row["NumTelefono"]),
-                    row["Username"].ToString(),
-                    row["Contraseña"].ToString(),
-                    row["Rol"].ToString(),
-                   row["DVH"] == DBNull.Value ? 0 : Convert.ToInt32(row["DVH"])
-                ));
+                lista.Add(new Usuario
+                {
+                    DNI = Convert.ToInt32(row["DNI"]),
+                    Nombre = row["Nombre"].ToString(),
+                    Apellido = row["Apellido"].ToString(),
+                    Mail = row["Email"].ToString(),
+                    NumTelefono = Convert.ToInt64(row["NumTelefono"]),
+                    NombreUsuario = row["Username"].ToString(),
+                    Contraseña = row["Contraseña"].ToString(),
+                    Rol = row["Rol"].ToString(),
+                    DVH = row["DVH"] == DBNull.Value ? 0 : Convert.ToInt32(row["DVH"])
+                });
             }
 
             return lista;

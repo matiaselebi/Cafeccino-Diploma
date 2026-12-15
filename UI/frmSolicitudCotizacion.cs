@@ -20,6 +20,7 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
         public frmSolicitudCotizacion()
         {
             InitializeComponent();
+            TextoListas.Preparar_389ME(clbProveedores_389ME);
             AyudaGrilla.Preparar_389ME(dgvSugerencias_389ME, dgvSolicitud_389ME);
         }
 

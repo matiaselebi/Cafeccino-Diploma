@@ -52,6 +52,8 @@
     <Compile Include="DALPermiso.cs" />
     <Compile Include="DALIdioma.cs" />
     <Compile Include="DALProducto.cs" />
+    <Compile Include="DALProducto_C.cs" />
+    <Compile Include="DALReporte.cs" />
     <Compile Include="DALUsuario.cs" />
     <Compile Include="DALInsumo.cs" />
     <Compile Include="DALReceta.cs" />
@@ -59,6 +61,9 @@
     <Compile Include="DALSolicitudCotizacion.cs" />
     <Compile Include="DALCotizacion.cs" />
     <Compile Include="DALOrdenCompra.cs" />
+    <EmbeddedResource Include="Version_2_0.sql">
+      <LogicalName>DAL.Version_2_0.sql</LogicalName>
+    </EmbeddedResource>
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>

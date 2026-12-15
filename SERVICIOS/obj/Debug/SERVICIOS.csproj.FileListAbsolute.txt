@@ -7,12 +7,21 @@ C:\Users\matia\OneDrive\Escritorio\Diploma\Cafeccino\SERVICIOS\obj\Debug\SERVICI
 C:\Users\matia\OneDrive\Escritorio\Diploma\Cafeccino\SERVICIOS\obj\Debug\SERVICIOS.csproj.Up2Date
 C:\Users\matia\OneDrive\Escritorio\Diploma\Cafeccino\SERVICIOS\obj\Debug\SERVICIOS.dll
 C:\Users\matia\OneDrive\Escritorio\Diploma\Cafeccino\SERVICIOS\obj\Debug\SERVICIOS.pdb
-C:\Users\matia\OneDrive\Escritorio\Cafeccino\Cafeccino\SERVICIOS\bin\Debug\SERVICIOS.dll
-C:\Users\matia\OneDrive\Escritorio\Cafeccino\Cafeccino\SERVICIOS\bin\Debug\SERVICIOS.pdb
-C:\Users\matia\OneDrive\Escritorio\Cafeccino\Cafeccino\SERVICIOS\bin\Debug\BE.dll
-C:\Users\matia\OneDrive\Escritorio\Cafeccino\Cafeccino\SERVICIOS\bin\Debug\BE.pdb
-C:\Users\matia\OneDrive\Escritorio\Cafeccino\Cafeccino\SERVICIOS\obj\Debug\SERVICIOS.csproj.AssemblyReference.cache
-C:\Users\matia\OneDrive\Escritorio\Cafeccino\Cafeccino\SERVICIOS\obj\Debug\SERVICIOS.csproj.CoreCompileInputs.cache
-C:\Users\matia\OneDrive\Escritorio\Cafeccino\Cafeccino\SERVICIOS\obj\Debug\SERVICIOS.csproj.Up2Date
-C:\Users\matia\OneDrive\Escritorio\Cafeccino\Cafeccino\SERVICIOS\obj\Debug\SERVICIOS.dll
-C:\Users\matia\OneDrive\Escritorio\Cafeccino\Cafeccino\SERVICIOS\obj\Debug\SERVICIOS.pdb
+G:\Diploma\Cafeccino\SERVICIOS\bin\Debug\SERVICIOS.dll
+G:\Diploma\Cafeccino\SERVICIOS\bin\Debug\SERVICIOS.pdb
+G:\Diploma\Cafeccino\SERVICIOS\bin\Debug\BE.dll
+G:\Diploma\Cafeccino\SERVICIOS\bin\Debug\BE.pdb
+G:\Diploma\Cafeccino\SERVICIOS\obj\Debug\SERVICIOS.csproj.AssemblyReference.cache
+G:\Diploma\Cafeccino\SERVICIOS\obj\Debug\SERVICIOS.csproj.CoreCompileInputs.cache
+G:\Diploma\Cafeccino\SERVICIOS\obj\Debug\SERVICIOS.csproj.Up2Date
+G:\Diploma\Cafeccino\SERVICIOS\obj\Debug\SERVICIOS.dll
+G:\Diploma\Cafeccino\SERVICIOS\obj\Debug\SERVICIOS.pdb
+C:\Users\matia\OneDrive\Escritorio\Diploma final\Cafeccino\SERVICIOS\bin\Debug\SERVICIOS.dll
+C:\Users\matia\OneDrive\Escritorio\Diploma final\Cafeccino\SERVICIOS\bin\Debug\SERVICIOS.pdb
+C:\Users\matia\OneDrive\Escritorio\Diploma final\Cafeccino\SERVICIOS\bin\Debug\BE.dll
+C:\Users\matia\OneDrive\Escritorio\Diploma final\Cafeccino\SERVICIOS\bin\Debug\BE.pdb
+C:\Users\matia\OneDrive\Escritorio\Diploma final\Cafeccino\SERVICIOS\obj\Debug\SERVICIOS.csproj.AssemblyReference.cache
+C:\Users\matia\OneDrive\Escritorio\Diploma final\Cafeccino\SERVICIOS\obj\Debug\SERVICIOS.csproj.CoreCompileInputs.cache
+C:\Users\matia\OneDrive\Escritorio\Diploma final\Cafeccino\SERVICIOS\obj\Debug\SERVICIOS.csproj.Up2Date
+C:\Users\matia\OneDrive\Escritorio\Diploma final\Cafeccino\SERVICIOS\obj\Debug\SERVICIOS.dll
+C:\Users\matia\OneDrive\Escritorio\Diploma final\Cafeccino\SERVICIOS\obj\Debug\SERVICIOS.pdb

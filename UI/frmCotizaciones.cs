@@ -18,6 +18,7 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
         public frmCotizaciones()
         {
             InitializeComponent();
+            TextoListas.Preparar_389ME(cmbSolicitud_389ME, cmbProveedor_389ME);
             AyudaGrilla.Preparar_389ME(dgvInsumos_389ME, dgvCotizaciones_389ME);
             txtPrecio_389ME.KeyPress += Validacion.SoloDecimales_389ME;
             txtCantidad_389ME.KeyPress += Validacion.SoloDecimales_389ME;

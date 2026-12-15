@@ -49,6 +49,8 @@
     <Compile Include="BLLIdioma.cs" />
     <Compile Include="BLLPermiso.cs" />
     <Compile Include="BLLProducto.cs" />
+    <Compile Include="BLLProducto_C.cs" />
+    <Compile Include="BLLReporte.cs" />
     <Compile Include="BLLUsuario.cs" />
     <Compile Include="BLLInsumo.cs" />
     <Compile Include="BLLReceta.cs" />

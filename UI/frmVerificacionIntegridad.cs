@@ -28,6 +28,7 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
         public void ActualizarIdioma(string idioma)
         {
             traductor.TraducirFormulario(this, int.Parse(idioma));
+            if (Visible) ActualizarEstado();
         }
 
         private void frmVerificacionIntegridad_VisibleChanged(object sender, EventArgs e)
@@ -47,7 +48,7 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
 
             lblAviso.Text = esAdmin
                 ? ""
-                : "Debe iniciar sesión como administrador para restaurar o recalcular.";
+                : traductor.Texto_389ME("frmVerificacionIntegridad", "msgSinAdmin", "Debe iniciar sesión como administrador para restaurar o recalcular.");
 
             try
             {
@@ -56,7 +57,7 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
 
                 if (integro)
                 {
-                    lblEstado.Text = "Estado: OK. La tabla Usuario no presenta alteraciones.";
+                    lblEstado.Text = traductor.Texto_389ME("frmVerificacionIntegridad", "msgUsuarioOk", "Estado: OK. La tabla Usuario no presenta alteraciones.");
                 }
                 else if (filasAlteradas.Count > 0)
                 {
@@ -64,27 +65,27 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
                 }
                 else
                 {
-                    lblEstado.Text = "Estado: ALTERADO.\nSe modificó la cantidad de filas de la tabla (alta o baja fuera del sistema).";
+                    lblEstado.Text = traductor.Texto_389ME("frmVerificacionIntegridad", "msgUsuarioFilas", "Estado: ALTERADO.\nSe modificó la cantidad de filas de la tabla (alta o baja fuera del sistema).");
                 }
             }
             catch (Exception ex)
             {
-                lblEstado.Text = "No se pudo verificar el estado: " + ex.Message;
+                lblEstado.Text = traductor.Texto_389ME("frmVerificacionIntegridad", "msgError", "No se pudo verificar el estado: ") + ex.Message;
                 return;
             }
 
             // Estado de las demas tablas
             List<string> alteradas_389ME = new BLLDigitoVerificador().Verificar_389ME();
             lblEstado.Text += Environment.NewLine + Environment.NewLine + (alteradas_389ME.Count == 0
-                ? "Demás tablas: OK. No presentan alteraciones."
-                : "Demás tablas ALTERADAS:" + Environment.NewLine + string.Join(Environment.NewLine, alteradas_389ME));
+                ? traductor.Texto_389ME("frmVerificacionIntegridad", "msgTablasOk", "Demás tablas: OK. No presentan alteraciones.")
+                : traductor.Texto_389ME("frmVerificacionIntegridad", "msgTablasAlteradas", "Demás tablas ALTERADAS:") + Environment.NewLine + string.Join(Environment.NewLine, alteradas_389ME));
         }
 
         private string ArmarDetalleAlteraciones(List<int> filasAlteradas)
         {
             var texto = new System.Text.StringBuilder();
-            texto.AppendLine("Estado: ALTERADO.");
-            texto.AppendLine("DNI afectados: " + string.Join(", ", filasAlteradas));
+            texto.AppendLine(traductor.Texto_389ME("frmVerificacionIntegridad", "msgAlterado", "Estado: ALTERADO."));
+            texto.AppendLine(traductor.Texto_389ME("frmVerificacionIntegridad", "msgDniAfectados", "DNI afectados: ") + string.Join(", ", filasAlteradas));
             texto.AppendLine();
 
             foreach (int dni in filasAlteradas)
@@ -227,6 +228,7 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
                 parent.administradorToolStripMenuItem.Visible = false;
                 parent.cambiarContraseñaToolStripMenuItem.Visible = false;
                 parent.ventasToolStripMenuItem.Visible = false;
+                parent.maestrosToolStripMenuItem.Visible = false;
                 parent.verificacionIntegridadToolStripMenuItem.Visible = false;
 
                 parent.gestionDeFamilias.Hide();

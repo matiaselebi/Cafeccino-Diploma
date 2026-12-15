@@ -187,6 +187,14 @@
     </Compile>
     <Compile Include="AyudaGrilla.cs" />
     <Compile Include="Comprobante.cs" />
+    <Compile Include="AyudaEnLinea.cs" />
+    <Compile Include="TextoListas.cs" />
+    <Compile Include="frmReporteInteligente.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmReporteInteligente.Designer.cs">
+      <DependentUpon>frmReporteInteligente.cs</DependentUpon>
+    </Compile>
     <Compile Include="Validacion.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Traductor.cs" />
@@ -235,6 +243,9 @@
     <EmbeddedResource Include="frmRecetas.resx">
       <DependentUpon>frmRecetas.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="frmReporteInteligente.resx">
+      <DependentUpon>frmReporteInteligente.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="frmSolicitudCotizacion.resx">
       <DependentUpon>frmSolicitudCotizacion.cs</DependentUpon>
     </EmbeddedResource>
@@ -278,6 +289,11 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Ayuda\*.pdf">
+      <LogicalName>Ayuda.%(Filename)%(Extension)</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

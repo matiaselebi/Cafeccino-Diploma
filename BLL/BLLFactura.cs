@@ -61,7 +61,7 @@ namespace BLL
             try
             {
                 factura_389ME.CodFactura_389ME = dalFactura_389ME.RegistrarVenta_389ME(factura_389ME);
-                bllDigito_389ME.Recalcular_389ME("Factura", "FacturaDetalle", "Producto", "ConsumoInsumo", "Insumo");
+                bllDigito_389ME.Recalcular_389ME("Factura", "FacturaDetalle", "Producto", "Producto_C", "ConsumoInsumo", "Insumo");
             }
             catch (Exception ex_389ME)
             {

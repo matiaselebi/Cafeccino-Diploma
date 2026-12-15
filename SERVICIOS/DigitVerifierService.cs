@@ -23,6 +23,7 @@ namespace SERVICIOS
             if (value is decimal importe) return TextoPonderado(importe.ToString(System.Globalization.CultureInfo.InvariantCulture));
             if (value is double cantidad) return TextoPonderado(cantidad.ToString("R", System.Globalization.CultureInfo.InvariantCulture));
             if (value is DateTime fecha) return TextoPonderado(fecha.ToString("yyyyMMddHHmmss"));
+            if (value is TimeSpan hora) return TextoPonderado(hora.ToString("hhmmss"));
             return Convert.ToInt32(value);
         }
 
@@ -32,6 +33,17 @@ namespace SERVICIOS
             for (int posicion = 0; posicion < texto.Length; posicion++)
                 suma += texto[posicion] * (posicion + 1);
             return suma;
+        }
+
+        // Valores guardados en la tabla DigitoVerificador (antes eran metodos de la entidad)
+        public static List<int> ObtenerListaDVH(DigitoVerificador digito)
+        {
+            return digito.DVH.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries).Select(int.Parse).ToList();
+        }
+
+        public static int ObtenerDVV(DigitoVerificador digito)
+        {
+            return int.TryParse(digito.DVV, out int valor) ? valor : 0;
         }
 
         public static int CalcularDVH(Usuario usuario)
@@ -131,7 +143,7 @@ namespace SERVICIOS
 
             int dvvActual = CalcularDVV(dvhActual);
 
-            int dvvGuardado = dvGuardado.ObtenerDVV();
+            int dvvGuardado = ObtenerDVV(dvGuardado);
 
             if (dvvActual != dvvGuardado)
             {

@@ -13,6 +13,7 @@ namespace SERVICIOS
     {
         private static Singleton instance;
         private static Usuario usuario;
+        private static Perfil perfil;
 
         private Singleton() { }
 
@@ -29,19 +30,27 @@ namespace SERVICIOS
             }
         }
 
-        public void IniciarSesion(Usuario userNuevo)
+        public void IniciarSesion(Usuario userNuevo, Perfil perfilNuevo)
         {
             usuario = userNuevo;
+            perfil = perfilNuevo;
         }
 
         public void CerrarSesion()
         {
             usuario = null;
+            perfil = null;
         }
 
         public Usuario Usuario
         {
             get { return usuario; }
+        }
+
+        // Arbol de permisos (Composite) del perfil del usuario conectado
+        public Perfil Perfil
+        {
+            get { return perfil; }
         }
 
         public bool EsAdministrador()

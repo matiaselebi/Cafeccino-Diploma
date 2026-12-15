@@ -194,11 +194,11 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
                     if (parentUI != null)
                     {
                         Usuario usuarioActual = Singleton.Instancia.Usuario;
-                        if (usuarioActual != null && usuarioActual.Perfil != null
-                            && usuarioActual.Perfil.Id == perfilSeleccionado.Id)
+                        if (usuarioActual != null && Singleton.Instancia.Perfil != null
+                            && Singleton.Instancia.Perfil.Id == perfilSeleccionado.Id)
                         {
-                            bllPermiso.ArmarArbolComponente(usuarioActual.Perfil);
-                            parentUI.AplicarPermisosUsuario(usuarioActual.Perfil.Hijos.ToList());
+                            bllPermiso.ArmarArbolComponente(Singleton.Instancia.Perfil);
+                            parentUI.AplicarPermisosUsuario(Singleton.Instancia.Perfil.Hijos.ToList());
                         }
                     }
 
@@ -321,13 +321,13 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
                 {
 
                     Usuario usuarioActual = Singleton.Instancia.Usuario;
-                    if (usuarioActual != null && usuarioActual.Perfil != null
-                        && usuarioActual.Perfil.Id == perfilSeleccionado.Id)
+                    if (usuarioActual != null && Singleton.Instancia.Perfil != null
+                        && Singleton.Instancia.Perfil.Id == perfilSeleccionado.Id)
                     {
 
-                        bllPermiso.ArmarArbolComponente(usuarioActual.Perfil);
+                        bllPermiso.ArmarArbolComponente(Singleton.Instancia.Perfil);
 
-                        parentUI.AplicarPermisosUsuario(usuarioActual.Perfil.Hijos.ToList());
+                        parentUI.AplicarPermisosUsuario(Singleton.Instancia.Perfil.Hijos.ToList());
                     }
                 }
 

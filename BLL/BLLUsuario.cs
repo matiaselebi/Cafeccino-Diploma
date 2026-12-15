@@ -36,11 +36,6 @@ namespace BLL
             if (usuarioLogueado != null)
             {
                 dalUsuario.ReiniciarIntentos(usuarioLogueado.DNI);
-
-                if (usuarioLogueado.Perfil != null)
-                {
-                    bllPermiso.ArmarArbolComponente(usuarioLogueado.Perfil);
-                }
             }
             else if (registrado != null)
             {
@@ -55,6 +50,15 @@ namespace BLL
 
             return usuarioLogueado;
         }
+        // Arma el arbol de permisos (Composite) del perfil del usuario, para la sesion
+        public Perfil ObtenerPerfil_389ME(Usuario usuario_389ME)
+        {
+            if (usuario_389ME == null || usuario_389ME.IdPerfil == 0) return null;
+            Familia perfil_389ME = new Familia { Id = usuario_389ME.IdPerfil, Nombre = usuario_389ME.NombrePerfil };
+            bllPermiso.ArmarArbolComponente(perfil_389ME);
+            return perfil_389ME;
+        }
+
         public void RegistrarUsuario(Usuario usuario, int idPerfil)
         {
             Validar_389ME(usuario);

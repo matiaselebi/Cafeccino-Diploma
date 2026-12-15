@@ -54,6 +54,7 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
             parent.administradorToolStripMenuItem.Visible = false;
             parent.cambiarContraseñaToolStripMenuItem.Visible = false;
             parent.ventasToolStripMenuItem.Visible = false;
+            parent.maestrosToolStripMenuItem.Visible = false;
             parent.comprasToolStripMenuItem.Visible = false;
             parent.insumos.Hide();
             parent.recetas.Hide();

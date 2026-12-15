@@ -15,10 +15,5 @@ namespace BE
         public double Stock_389ME { get; set; }
         public double StockMinimo_389ME { get; set; }
         public double StockMaximo_389ME { get; set; }
-
-        public override string ToString()
-        {
-            return Nombre_389ME + " (" + UnidadMedida_389ME + ")";
-        }
     }
 }

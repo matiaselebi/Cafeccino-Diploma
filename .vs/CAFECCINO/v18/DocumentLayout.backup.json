@@ -1,7 +1,16 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\matia\\OneDrive\\Escritorio\\Cafeccino\\Cafeccino\\",
-  "Documents": [],
+  "WorkspaceRootPath": "C:\\Users\\matia\\OneDrive\\Escritorio\\Diploma\\Cafeccino\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F793630A-512C-446C-B7D0-FACAFDC7A6E7}|UI\\UI.csproj|c:\\users\\matia\\onedrive\\escritorio\\diploma\\cafeccino\\ui\\frmreporteinteligente.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{F793630A-512C-446C-B7D0-FACAFDC7A6E7}|UI\\UI.csproj|solutionrelative:ui\\frmreporteinteligente.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F793630A-512C-446C-B7D0-FACAFDC7A6E7}|UI\\UI.csproj|C:\\Users\\matia\\OneDrive\\Escritorio\\Diploma\\Cafeccino\\ui\\frmauditoriacambios.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{F793630A-512C-446C-B7D0-FACAFDC7A6E7}|UI\\UI.csproj|solutionrelative:ui\\frmauditoriacambios.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,11 +18,34 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "frmReporteInteligente.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\matia\\OneDrive\\Escritorio\\Diploma\\Cafeccino\\UI\\frmReporteInteligente.cs",
+              "RelativeDocumentMoniker": "UI\\frmReporteInteligente.cs",
+              "ToolTip": "C:\\Users\\matia\\OneDrive\\Escritorio\\Diploma\\Cafeccino\\UI\\frmReporteInteligente.cs [Dise\u00F1o]",
+              "RelativeToolTip": "UI\\frmReporteInteligente.cs [Dise\u00F1o]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T02:07:36.69Z",
+              "EditorCaption": " [Dise\u00F1o]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "frmAuditoriaCambios.cs [Dise\u00F1o]",
+              "DocumentMoniker": "C:\\Users\\matia\\OneDrive\\Escritorio\\Diploma\\Cafeccino\\UI\\frmAuditoriaCambios.cs",
+              "RelativeDocumentMoniker": "UI\\frmAuditoriaCambios.cs",
+              "ToolTip": "C:\\Users\\matia\\OneDrive\\Escritorio\\Diploma\\Cafeccino\\UI\\frmAuditoriaCambios.cs [Dise\u00F1o]",
+              "RelativeToolTip": "UI\\frmAuditoriaCambios.cs [Dise\u00F1o]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-12T02:03:56.353Z"
             }
           ]
         }

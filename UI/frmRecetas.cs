@@ -21,6 +21,7 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
         public frmRecetas()
         {
             InitializeComponent();
+            TextoListas.Preparar_389ME(cmbInsumo_389ME, cmbProducto_389ME);
             AyudaGrilla.Preparar_389ME(dgvReceta_389ME);
             txtCantidad_389ME.KeyPress += Validacion.SoloDecimales_389ME;
         }

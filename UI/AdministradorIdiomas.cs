@@ -97,6 +97,7 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
             cmbFormulario.Items.Add("frmCotizaciones");
             cmbFormulario.Items.Add("frmOrdenesCompra");
             cmbFormulario.Items.Add("frmRecepcionInsumos");
+            cmbFormulario.Items.Add("Grillas");
             cmbFormulario.SelectedIndex = -1;
         }
 
@@ -215,8 +216,14 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
                     break;
                 case "frmAuditoriaCambios":
 
-                    bllIdioma.RegistrarControl("frmAuditoriaCambios", "button2", "Restaurar");
-                    bllIdioma.RegistrarControl("frmAuditoriaCambios", "button1", "Ver Todos");
+                    bllIdioma.RegistrarControl("frmAuditoriaCambios", "lblCodigo_389ME", "Cod. Prod.");
+                    bllIdioma.RegistrarControl("frmAuditoriaCambios", "lblNombre_389ME", "Nombre");
+                    bllIdioma.RegistrarControl("frmAuditoriaCambios", "btnAplicar_389ME", "Aplicar");
+                    bllIdioma.RegistrarControl("frmAuditoriaCambios", "btnActivar_389ME", "Activar");
+                    bllIdioma.RegistrarControl("frmAuditoriaCambios", "btnSalir_389ME", "Salir");
+                    bllIdioma.RegistrarControl("frmAuditoriaCambios", "lblFechaInicio_389ME", "Fecha Ini.");
+                    bllIdioma.RegistrarControl("frmAuditoriaCambios", "lblFechaFin_389ME", "Fecha Fin");
+                    bllIdioma.RegistrarControl("frmAuditoriaCambios", "btnLimpiar_389ME", "Limpiar");
                     break;
 
                 case "CerrarSesion":

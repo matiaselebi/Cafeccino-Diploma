@@ -65,14 +65,15 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
             if (userLogueado != null)
             {
 
-                Singleton.Instancia.IniciarSesion(userLogueado);
+                Perfil perfilLogueado = NegociosUsuario.ObtenerPerfil_389ME(userLogueado);
+                Singleton.Instancia.IniciarSesion(userLogueado, perfilLogueado);
 
                 bitacora.RegistrarEvento(txtNombre.Text, "Inicio de sesión exitoso", "Login", "Baja");
 
                 frmInicio principal = Application.OpenForms.OfType<frmInicio>().FirstOrDefault();
                 if (principal != null)
                 {
-                    principal.AplicarPermisosUsuario(userLogueado.Perfil.Hijos.ToList());
+                    principal.AplicarPermisosUsuario(perfilLogueado != null ? perfilLogueado.Hijos.ToList() : new List<Perfil>());
                 }
 
                 ModificarMenu();

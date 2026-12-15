@@ -27,7 +27,7 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
             txtStockMaximo_389ME.KeyPress += Validacion.SoloDecimales_389ME;
         }
 
-        private void ActualizarGrilla_389ME()
+        public void ActualizarGrilla_389ME()
         {
             dgvInsumos_389ME.DataSource = null;
             dgvInsumos_389ME.DataSource = bllInsumo_389ME.Listar_389ME();

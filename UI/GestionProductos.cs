@@ -32,11 +32,13 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
             ActualizarGrilla_389ME();
         }
 
-        private void ActualizarGrilla_389ME()
+        public void ActualizarGrilla_389ME()
         {
             dataGridView1_389ME.DataSource = bllProducto_389ME.Listar_389ME();
-            if (dataGridView1_389ME.Columns.Contains("DVH_389ME"))
-                dataGridView1_389ME.Columns["DVH_389ME"].Visible = false;
+            // Solo se listan los productos activos, asi que la columna Activo no se muestra
+            foreach (string columna_389ME in new[] { "DVH_389ME", "Activo_389ME" })
+                if (dataGridView1_389ME.Columns.Contains(columna_389ME))
+                    dataGridView1_389ME.Columns[columna_389ME].Visible = false;
         }
 
         private void btnAgregar_Click_389ME(object sender_389ME, EventArgs e_389ME)

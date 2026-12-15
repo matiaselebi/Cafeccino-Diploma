@@ -19,6 +19,7 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
         public frmOrdenesCompra()
         {
             InitializeComponent();
+            TextoListas.Preparar_389ME(cmbSolicitud_389ME);
             AyudaGrilla.Preparar_389ME(dgvComparacion_389ME, dgvCotizacionesProveedor_389ME, dgvOrdenes_389ME, dgvDetalleOrden_389ME);
         }
 
@@ -64,6 +65,9 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
                 if (dgvCotizacionesProveedor_389ME.Columns.Contains(columna_389ME))
                     dgvCotizacionesProveedor_389ME.Columns[columna_389ME].Visible = false;
 
+            // Por defecto se compran todos los insumos cotizados; con Ctrl + clic se quita alguno
+            dgvCotizacionesProveedor_389ME.MultiSelect = true;
+            dgvCotizacionesProveedor_389ME.SelectAll();
         }
 
         private void btnGenerarOrden_Click_389ME(object sender_389ME, EventArgs e_389ME)

@@ -18,6 +18,7 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
         public frmRecepcionInsumos()
         {
             InitializeComponent();
+            TextoListas.Preparar_389ME(cmbOrden_389ME);
             AyudaGrilla.Preparar_389ME(dgvDetalle_389ME);
             txtCantidadRecibida_389ME.KeyPress += Validacion.SoloDecimales_389ME;
         }

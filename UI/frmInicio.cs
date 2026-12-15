@@ -48,6 +48,7 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
         public GestionDePerfiles gestionDePerfiles = new GestionDePerfiles();
         public GestionDeFamilias gestionDeFamilias = new GestionDeFamilias();
         public frmAuditoriaCambios bitacoraCambios = new frmAuditoriaCambios();
+        public frmReporteInteligente reporteInteligente = new frmReporteInteligente();
         public frmCambiarContraseña cambiarContraseña = new frmCambiarContraseña();
         public frmVerificacionIntegridad verificacionIntegridad = new frmVerificacionIntegridad();
         public GestionProductos gestionProductos = new GestionProductos();
@@ -107,6 +108,7 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
             GestorIdiomas.Instancia.Suscribir(gestionDeFamilias);
 
             GestorIdiomas.Instancia.Suscribir(bitacoraCambios);
+            GestorIdiomas.Instancia.Suscribir(reporteInteligente);
             GestorIdiomas.Instancia.Suscribir(cambiarContraseña);
             GestorIdiomas.Instancia.Suscribir(verificacionIntegridad);
             GestorIdiomas.Instancia.Suscribir(cerrarSesion);
@@ -122,6 +124,15 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
             GestorIdiomas.Instancia.Suscribir(cotizaciones);
             GestorIdiomas.Instancia.Suscribir(ordenesCompra);
             GestorIdiomas.Instancia.Suscribir(recepcionInsumos);
+
+            // Las pantallas quedan abiertas detras de las demas: al volver a productos o insumos
+            // se recarga la grilla para ver el stock que cambiaron las ventas y las recepciones
+            MdiChildActivate += (sender_389ME, e_389ME) =>
+            {
+                if (ActiveMdiChild == gestionProductos) gestionProductos.ActualizarGrilla_389ME();
+                if (ActiveMdiChild == insumos) insumos.ActualizarGrilla_389ME();
+            };
+            maestrosToolStripMenuItem.Visible = false;
             ventasToolStripMenuItem.Visible = false;
             comprasToolStripMenuItem.Visible = false;
 
@@ -135,6 +146,8 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
         {
 
             {
+                // Antes de verificar: si la base viene de la version 1.0 y le falta algo de la 2.0, se agrega
+                new BLLBackup().ActualizarBase_389ME();
                 new BLLBitacoraEventos().RegistrarDesbloqueos_389ME();
                 BLLUsuario bllUsuario = new BLLUsuario();
                 bool integro = bllUsuario.ValidarIntegridad();
@@ -173,6 +186,8 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
         private void bitacoraDeEventosToolStripMenuItem_Click(object sender, EventArgs e)
         {
             eventos.MdiParent = this;
+            // Si ya estaba abierta se oculta y se vuelve a mostrar: asi pasa al frente y recarga sus datos
+            eventos.Hide();
             eventos.Show();
         }
 
@@ -183,6 +198,8 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
                 gestionUsuarios = new GestionUsuarios();
                 gestionUsuarios.MdiParent = this;
             }
+            // Si ya estaba abierta se oculta y se vuelve a mostrar: asi pasa al frente y recarga sus datos
+            gestionUsuarios.Hide();
             gestionUsuarios.Show();
         }
 
@@ -197,48 +214,64 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
         private void insumosToolStripMenuItem_Click(object sender, EventArgs e)
         {
             insumos.MdiParent = this;
+            // Si ya estaba abierta se oculta y se vuelve a mostrar: asi pasa al frente y recarga sus datos
+            insumos.Hide();
             insumos.Show();
         }
 
         private void recetasToolStripMenuItem_Click(object sender, EventArgs e)
         {
             recetas.MdiParent = this;
+            // Si ya estaba abierta se oculta y se vuelve a mostrar: asi pasa al frente y recarga sus datos
+            recetas.Hide();
             recetas.Show();
         }
 
         private void proveedoresToolStripMenuItem_Click(object sender, EventArgs e)
         {
             proveedores.MdiParent = this;
+            // Si ya estaba abierta se oculta y se vuelve a mostrar: asi pasa al frente y recarga sus datos
+            proveedores.Hide();
             proveedores.Show();
         }
 
         private void solicitudesCotizacionToolStripMenuItem_Click(object sender, EventArgs e)
         {
             solicitudesCotizacion.MdiParent = this;
+            // Si ya estaba abierta se oculta y se vuelve a mostrar: asi pasa al frente y recarga sus datos
+            solicitudesCotizacion.Hide();
             solicitudesCotizacion.Show();
         }
 
         private void cotizacionesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             cotizaciones.MdiParent = this;
+            // Si ya estaba abierta se oculta y se vuelve a mostrar: asi pasa al frente y recarga sus datos
+            cotizaciones.Hide();
             cotizaciones.Show();
         }
 
         private void ordenesCompraToolStripMenuItem_Click(object sender, EventArgs e)
         {
             ordenesCompra.MdiParent = this;
+            // Si ya estaba abierta se oculta y se vuelve a mostrar: asi pasa al frente y recarga sus datos
+            ordenesCompra.Hide();
             ordenesCompra.Show();
         }
 
         private void recepcionInsumosToolStripMenuItem_Click(object sender, EventArgs e)
         {
             recepcionInsumos.MdiParent = this;
+            // Si ya estaba abierta se oculta y se vuelve a mostrar: asi pasa al frente y recarga sus datos
+            recepcionInsumos.Hide();
             recepcionInsumos.Show();
         }
 
         private void gestionDeClientesToolStripMenuItem_Click(object sender, EventArgs e)
         {
             gestionClientes.MdiParent = this;
+            // Si ya estaba abierta se oculta y se vuelve a mostrar: asi pasa al frente y recarga sus datos
+            gestionClientes.Hide();
             gestionClientes.Show();
         }
 
@@ -274,6 +307,12 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
             foreach (ToolStripItem item in items)
             {
 
+
+                if (item.Name == "ayudaToolStripMenuItem")
+                {
+                    item.Visible = true;
+                    continue;
+                }
 
                 if (item.Name == "usuarioToolStripMenuItem")
                 {
@@ -352,9 +391,62 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
             }
         }
 
+        // Ayuda en linea: al abrir el menu Ayuda, cada submenu (Usuario, Administrador, ...) muestra las mismas pantallas
+        // que el usuario puede abrir en ese momento en el menu principal (segun sus permisos y si inicio sesion).
+        // El administrador ve la ayuda de todas las pantallas. Al elegir una pantalla se abre directamente el PDF con su ayuda.
+        private void ayudaToolStripMenuItem_DropDownOpening(object sender, EventArgs e)
+        {
+            Dictionary<ToolStripMenuItem, ToolStripMenuItem> grupos_389ME = new Dictionary<ToolStripMenuItem, ToolStripMenuItem>
+            {
+                { usuarioToolStripMenuItem1, usuarioToolStripMenuItem },
+                { administradorToolStripMenuItem1, administradorToolStripMenuItem },
+                { maestrosToolStripMenuItem1, maestrosToolStripMenuItem },
+                { ventasToolStripMenuItem1, ventasToolStripMenuItem },
+                { comprasToolStripMenuItem1, comprasToolStripMenuItem }
+            };
+
+            foreach (KeyValuePair<ToolStripMenuItem, ToolStripMenuItem> grupo_389ME in grupos_389ME)
+            {
+                ToolStripMenuItem ayuda_389ME = grupo_389ME.Key, menu_389ME = grupo_389ME.Value;
+                ayuda_389ME.DropDownItems.Clear();
+                ayuda_389ME.Text = menu_389ME.Text;   // mismo texto (y traduccion) que el menu principal
+
+                bool administrador_389ME = Singleton.Instancia.EsAdministrador();
+                if (administrador_389ME || menu_389ME.Available)
+                {
+                    foreach (ToolStripItem item_389ME in menu_389ME.DropDownItems)
+                    {
+                        if ((!administrador_389ME && !item_389ME.Available) || !AyudaEnLinea.Pdfs_389ME.ContainsKey(item_389ME.Name)) continue;
+                        AgregarAyuda_389ME(ayuda_389ME, item_389ME.Text, AyudaEnLinea.Pdfs_389ME[item_389ME.Name]);
+                        if (item_389ME.Name == "gestionDePerfilesToolStripMenuItem")
+                            AgregarAyuda_389ME(ayuda_389ME, "Gestion de familias", AyudaEnLinea.PdfFamilias_389ME);
+                    }
+                }
+                // Un submenu sin pantallas permitidas no se muestra
+                ayuda_389ME.Available = ayuda_389ME.DropDownItems.Count > 0;
+            }
+        }
+
+        private void AgregarAyuda_389ME(ToolStripMenuItem padre_389ME, string texto_389ME, string pdf_389ME)
+        {
+            ToolStripMenuItem item_389ME = new ToolStripMenuItem(texto_389ME);
+            item_389ME.Click += (sender_389ME, e_389ME) => AyudaEnLinea.Abrir_389ME(pdf_389ME);
+            padre_389ME.DropDownItems.Add(item_389ME);
+        }
+
+        private void reporteInteligenteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            reporteInteligente.MdiParent = this;
+            // Si ya estaba abierta se oculta y se vuelve a mostrar: asi pasa al frente y recarga sus datos
+            reporteInteligente.Hide();
+            reporteInteligente.Show();
+        }
+
         private void bitacoraDeCambiosToolStripMenuItem_Click(object sender, EventArgs e)
         {
             bitacoraCambios.MdiParent = this;
+            // Si ya estaba abierta se oculta y se vuelve a mostrar: asi pasa al frente y recarga sus datos
+            bitacoraCambios.Hide();
             bitacoraCambios.Show();
         }
 
@@ -375,6 +467,8 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
         private void gestionDeProductosToolStripMenuItem_Click(object sender, EventArgs e)
         {
             gestionProductos.MdiParent = this;
+            // Si ya estaba abierta se oculta y se vuelve a mostrar: asi pasa al frente y recarga sus datos
+            gestionProductos.Hide();
             gestionProductos.Show();
         }
 
@@ -387,6 +481,8 @@ namespace CAFECCINO_INGENIERIA_DE_SOFTWARE
         private void verFacturasToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmFacturas.MdiParent = this;
+            // Si ya estaba abierta se oculta y se vuelve a mostrar: asi pasa al frente y recarga sus datos
+            frmFacturas.Hide();
             frmFacturas.Show();
         }
     }

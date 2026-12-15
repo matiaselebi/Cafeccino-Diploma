@@ -15,10 +15,5 @@ namespace BE
         public string CuentaBancaria_389ME { get; set; }
         // false mientras esta pre-registrado: pasa a true cuando se completan los datos de pago
         public bool Registrado_389ME { get; set; }
-
-        public override string ToString()
-        {
-            return Nombre_389ME + " - CUIT " + CUIT_389ME;
-        }
     }
 }

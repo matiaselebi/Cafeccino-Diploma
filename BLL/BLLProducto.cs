@@ -25,7 +25,7 @@ namespace BLL
         {
             Validar_389ME(producto_389ME);
             dalProducto_389ME.Insertar_389ME(producto_389ME);
-            bllDigito_389ME.Recalcular_389ME("Producto");
+            bllDigito_389ME.Recalcular_389ME("Producto", "Producto_C");
 
             bllBitacora_389ME.RegistrarEvento_389ME("Alta de producto",
                 $"{producto_389ME.Nombre_389ME} - Precio ${producto_389ME.Precio_389ME:N2} - Stock {producto_389ME.Stock_389ME}", "Productos", "Baja");
@@ -37,7 +37,7 @@ namespace BLL
             Producto anterior_389ME = dalProducto_389ME.ObtenerPorCodigo_389ME(producto_389ME.CodProducto_389ME);
 
             dalProducto_389ME.Modificar_389ME(producto_389ME);
-            bllDigito_389ME.Recalcular_389ME("Producto");
+            bllDigito_389ME.Recalcular_389ME("Producto", "Producto_C");
 
             List<string> cambios_389ME = new List<string>();
             if (anterior_389ME != null)
@@ -57,19 +57,18 @@ namespace BLL
         {
             Producto producto_389ME = dalProducto_389ME.ObtenerPorCodigo_389ME(codProducto_389ME);
 
-            try
-            {
-                dalProducto_389ME.Eliminar_389ME(codProducto_389ME);
-                bllDigito_389ME.Recalcular_389ME("Producto");
-            }
-            catch (Exception)
-            {
-                // La base no deja borrarlo si ya se vendio o si tiene una receta cargada
-                throw new Exception("No se puede eliminar el producto porque tiene ventas o una receta cargada.");
-            }
+            // Borrado logico: el producto deja de verse pero sus ventas, su receta y sus versiones se conservan
+            dalProducto_389ME.Eliminar_389ME(codProducto_389ME);
+            bllDigito_389ME.Recalcular_389ME("Producto", "Producto_C");
 
             bllBitacora_389ME.RegistrarEvento_389ME("Baja de producto",
                 $"Código {codProducto_389ME} - {producto_389ME?.Nombre_389ME}", "Productos", "Alta");
+        }
+
+        // Lo usa la auditoria de cambios (BLLProducto_C) para volver a una version anterior
+        public void ActivarVersion_389ME(Producto producto_389ME)
+        {
+            dalProducto_389ME.ActivarVersion_389ME(producto_389ME);
         }
 
         private void Validar_389ME(Producto producto_389ME)

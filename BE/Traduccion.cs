@@ -14,11 +14,6 @@ namespace BE
 
         public int Control { get; set; }
 
-        public string Texto { get; set; }
-
-        public Traduccion()
-        {
-
-        }      
+        public string Texto { get; set; }      
     }
 }

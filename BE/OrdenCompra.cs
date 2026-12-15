@@ -14,10 +14,5 @@ namespace BE
         public double PrecioTotal_389ME { get; set; }
         public string Estado_389ME { get; set; }
         public List<OrdenCompraDetalle> Detalles_389ME { get; set; } = new List<OrdenCompraDetalle>();
-
-        public override string ToString()
-        {
-            return "Orden N° " + CodOrden_389ME + " - " + NombreProveedor_389ME;
-        }
     }
 }

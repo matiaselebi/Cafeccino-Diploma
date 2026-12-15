@@ -12,12 +12,5 @@ namespace BE
         public string Tabla { get; set; }
         public string DVH { get; set; }   
         public string DVV { get; set; } 
-       
-        public List<int> ObtenerListaDVH() =>
-            DVH.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
-               .Select(int.Parse).ToList();
-
-        public int ObtenerDVV() =>
-            int.TryParse(DVV, out int valor) ? valor : 0;
     }
 }

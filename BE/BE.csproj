@@ -48,11 +48,10 @@
     <Compile Include="DetalleFactura.cs" />
     <Compile Include="DigitoVerificador.cs" />
     <Compile Include="Factura.cs" />
-    <Compile Include="Familia.cs" />
     <Compile Include="Producto.cs" />
+    <Compile Include="Producto_C.cs" />
+    <Compile Include="ResultadoReporte.cs" />
     <Compile Include="Idioma.cs" />
-    <Compile Include="Perfil.cs" />
-    <Compile Include="Permiso.cs" />
     <Compile Include="TipoPermiso.cs" />
     <Compile Include="Traduccion.cs" />
     <Compile Include="Usuario.cs" />

@@ -16,7 +16,7 @@ namespace BLL
     {
         public static readonly string[] Tablas_389ME =
         {
-            "Cliente", "Producto", "Factura", "FacturaDetalle",
+            "Cliente", "Producto", "Producto_C", "Factura", "FacturaDetalle",
             "Insumo", "Receta", "ConsumoInsumo", "Proveedor", "SolicitudCotizacion", "SolicitudInsumo",
             "SolicitudProveedor", "Cotizacion", "OrdenCompra", "OrdenCompraDetalle",
             "Permiso", "Permiso_Permiso", "Usuario_Permiso", "Idioma", "ControlIdioma", "Traduccion",
@@ -68,7 +68,7 @@ namespace BLL
 
                 if (filasAlteradas_389ME > 0)
                     alteradas_389ME.Add($"{tabla_389ME}: {filasAlteradas_389ME} fila(s) modificada(s) por fuera del sistema.");
-                else if (DigitVerifierService.CalcularDVV(dvhCalculados_389ME) != guardado_389ME.ObtenerDVV())
+                else if (DigitVerifierService.CalcularDVV(dvhCalculados_389ME) != DigitVerifierService.ObtenerDVV(guardado_389ME))
                     alteradas_389ME.Add($"{tabla_389ME}: se agregaron o borraron filas por fuera del sistema.");
             }
 
